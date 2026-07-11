@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sarvam CLI — India's sovereign AI coding assistant for your terminal. An AI-powered coding agent powered by Sarvam AI, right in your command line." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Sarvam CLI — India's Sovereign AI Coding Assistant</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sarvam CLI — Sovereign AI Coding Assistant" />
+  <meta property="og:description" content="An AI-powered coding agent for your terminal, powered by Sarvam AI." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-name">Sarvam<span class="accent">CLI</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#agents">Agents</a>
+      <a href="#models">Models</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="btn btn-ghost nav-cta" href="https://github.com/prashlkam/Sarvam-CLI" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span>Star on GitHub</span>
+    </a>
+    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="badge reveal">
+            <span class="badge-dot"></span>
+            India's Sovereign AI · Powered by Sarvam
+          </div>
+          <h1 class="hero-title reveal">
+            Your terminal just got an
+            <span class="gradient-text">Indian AI brain.</span>
+          </h1>
+          <p class="hero-sub reveal">
+            <strong>Sarvam CLI</strong> is an AI-powered coding assistant that lives in your terminal — building, planning and exploring code through a sleek TUI, powered by India's own sovereign models.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary" href="#install">
+              <span>Get Started</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/prashlkam/Sarvam-CLI" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+          <ul class="hero-stats reveal">
+            <li><span class="stat-num" data-count="3">0</span><span class="stat-label">Built-in agents</span></li>
+            <li><span class="stat-num" data-count="20" data-suffix="+">0</span><span class="stat-label">README languages</span></li>
+            <li><span class="stat-num" data-count="100" data-suffix="%">0</span><span class="stat-label">Open source</span></li>
+          </ul>
+        </div>
+
+        <!-- Terminal mockup -->
+        <div class="terminal reveal" id="terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="terminal-title">sarvam-cli — zsh</span>
+          </div>
+          <div class="terminal-body" id="terminal-body">
+            <pre class="terminal-content" id="terminal-content"></pre>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Sarvam CLI</p>
+        <h2>Everything you need, in the shell.</h2>
+        <p class="section-lede">A fork of opencode, rebranded and pre-tuned for Sarvam AI — so you get a battle-tested agent with a sovereign default.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card reveal" data-tilt>
+          <div class="card-icon">⚡</div>
+          <h3>Terminal-native TUI</h3>
+          <p>A fast, keyboard-driven interface. Launch with <code>sarvam</code> and start coding with AI — no browser, no context-switching.</p>
+        </article>
+        <article class="card reveal" data-tilt>
+          <div class="card-icon">🧠</div>
+          <h3>Dual agent system</h3>
+          <p>Switch between a full-access <em>Build</em> agent and a read-only <em>Plan</em> agent with a single <kbd>Tab</kbd> press.</p>
+        </article>
+        <article class="card reveal" data-tilt>
+          <div class="card-icon">🇮🇳</div>
+          <h3>Sovereign by default</h3>
+          <p>Ships pre-configured with <code>sarvam/sarvam-m</code> — India's own models, running the show out of the box.</p>
+        </article>
+        <article class="card reveal" data-tilt>
+          <div class="card-icon">🔌</div>
+          <h3>Multi-provider</h3>
+          <p>Optimised for Sarvam, but keeps every opencode provider option open. Bring your own model when you need to.</p>
+        </article>
+        <article class="card reveal" data-tilt>
+          <div class="card-icon">🔍</div>
+          <h3>Smart subagents</h3>
+          <p>A general subagent handles complex searches and multi-step tasks while you stay in flow.</p>
+        </article>
+        <article class="card reveal" data-tilt>
+          <div class="card-icon">🧩</div>
+          <h3>VS Code SDK</h3>
+          <p>Integrate the agent into your editor workflow with the bundled VS Code SDK integration.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section class="section section-alt" id="agents">
+      <div class="section-head reveal">
+        <p class="eyebrow">Agents</p>
+        <h2>Three minds, one prompt.</h2>
+        <p class="section-lede">Pick the right level of autonomy for the task. Press <kbd>Tab</kbd> to cycle.</p>
+      </div>
+      <div class="agent-grid">
+        <article class="agent-card reveal">
+          <div class="agent-tag build">Build</div>
+          <h3>Full-access developer</h3>
+          <p>The default. Writes files, runs commands and ships changes end-to-end — your hands-on pair programmer.</p>
+          <ul class="agent-list">
+            <li>Reads &amp; writes code</li>
+            <li>Executes shell commands</li>
+            <li>Best for active development</li>
+          </ul>
+        </article>
+        <article class="agent-card reveal featured">
+          <div class="agent-tag plan">Plan</div>
+          <h3>Read-only strategist</h3>
+          <p>Explores and analyses your codebase without touching it, asking permission before running any bash command.</p>
+          <ul class="agent-list">
+            <li>Safe, read-only exploration</li>
+            <li>Asks before executing</li>
+            <li>Best for understanding code</li>
+          </ul>
+        </article>
+        <article class="agent-card reveal">
+          <div class="agent-tag general">General</div>
+          <h3>Subagent specialist</h3>
+          <p>Spun up for heavy lifting — complex searches and long multi-step tasks delegated away from your main session.</p>
+          <ul class="agent-list">
+            <li>Complex multi-step tasks</li>
+            <li>Deep codebase searches</li>
+            <li>Runs in the background</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section class="section" id="models">
+      <div class="section-head reveal">
+        <p class="eyebrow">Models</p>
+        <h2>Scale from nimble to massive.</h2>
+        <p class="section-lede">Default to the fast one, reach for the big ones when the problem demands it.</p>
+      </div>
+      <div class="model-grid">
+        <div class="model-card reveal">
+          <span class="model-size">Default</span>
+          <h3>sarvam-m</h3>
+          <p>The balanced default — quick responses for day-to-day coding.</p>
+        </div>
+        <div class="model-card reveal">
+          <span class="model-size">Large</span>
+          <h3>sarvam-30b</h3>
+          <p>More reasoning headroom for trickier, multi-file changes.</p>
+        </div>
+        <div class="model-card reveal">
+          <span class="model-size">Flagship</span>
+          <h3>sarvam-105b</h3>
+          <p>Maximum capability for the hardest problems on your plate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="section section-alt" id="install">
+      <div class="section-head reveal">
+        <p class="eyebrow">Get started</p>
+        <h2>Up and running in minutes.</h2>
+        <p class="section-lede">Install from npm or PyPI, authenticate, and launch your sovereign coding agent.</p>
+      </div>
+      <div class="install-steps">
+        <div class="install-step reveal">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Install the CLI</h3>
+            <p>Grab it from <strong>npm</strong> (<code>sarvam-cli</code>) or <strong>PyPI</strong> (<code>sarvam-cli-app</code>) — whichever ecosystem you prefer.</p>
+            <p class="code-label">Node · npm</p>
+            <div class="code-block">
+              <pre><code>npm install -g sarvam-cli</code></pre>
+              <button class="copy-btn" data-copy="npm install -g sarvam-cli" aria-label="Copy command">Copy</button>
+            </div>
+            <p class="code-label">Python · pipx (recommended)</p>
+            <div class="code-block">
+              <pre><code>pipx install sarvam-cli-app</code></pre>
+              <button class="copy-btn" data-copy="pipx install sarvam-cli-app" aria-label="Copy command">Copy</button>
+            </div>
+            <p class="code-hint">Prefer plain pip? <code>pip install sarvam-cli-app</code>. No install at all? <code>bunx sarvam-cli</code>.</p>
+          </div>
+        </div>
+        <div class="install-step reveal">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Authenticate</h3>
+            <p>Use an environment variable, or log in interactively.</p>
+            <div class="code-block">
+              <pre><code>export SARVAM_API_KEY="your-key-here"
+# or
+sarvam-cli auth login</code></pre>
+              <button class="copy-btn" data-copy="sarvam-cli auth login" aria-label="Copy command">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="install-step reveal">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Launch the TUI</h3>
+            <p>Fire it up and press <kbd>Tab</kbd> to switch agents.</p>
+            <div class="code-block">
+              <pre><code>sarvam</code></pre>
+              <button class="copy-btn" data-copy="sarvam" aria-label="Copy command">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+      <div class="cta-inner reveal">
+        <h2>Code with a <span class="gradient-text">sovereign</span> AI.</h2>
+        <p>Open source, MIT licensed, and ready for your terminal.</p>
+        <a class="btn btn-primary btn-lg" href="https://github.com/prashlkam/Sarvam-CLI" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          <span>Get Sarvam CLI</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-name">Sarvam<span class="accent">CLI</span></span>
+        <p>India's 2nd independently developed sovereign CLI-based AI coding assistant. A fork of opencode.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/prashlkam/Sarvam-CLI" target="_blank" rel="noopener">GitHub</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/prashlkam/Sarvam-CLI/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Built with ❤️ for the Indian dev community · Not affiliated with Sarvam AI.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
